@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar Timeline</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/ical.js@1.5.0/build/ical.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">Calendar</h1>
+            <p class="subtitle">Import your calendar below </p>
+        </header>
+
+        <div class="upload-section" id="uploadSection">
+            <div class="upload-box">
+                <svg class="upload-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <h2>Upload your calendar</h2>
+                <p>Drop an .ics file here or click to browse</p>
+                <input type="file" id="fileInput" accept=".ics,.ical" hidden>
+                <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+                    Choose File
+                </button>
+                <div class="divider">
+                    <span>or</span>
+                </div>
+                <input type="url" id="urlInput" placeholder="Enter iCal URL (supports webcal://)" class="url-input">
+                <button class="upload-btn secondary" id="loadUrlBtn">
+                    Load from URL
+                </button>
+            </div>
+        </div>
+
+        <div class="timeline-section" id="timelineSection" style="display: none;">
+            <div class="timeline-controls">
+                <button class="control-btn" onclick="showUploadSection()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                    Upload New
+                </button>
+                <div class="week-navigation" id="weekNavigation" style="display: none;">
+                    <button class="nav-btn" onclick="navigateWeek(-1)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+                    <span class="week-label" id="weekLabel">This Week</span>
+                    <button class="nav-btn" onclick="navigateWeek(1)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+                <div class="view-toggle">
+                    <button class="toggle-btn active" data-view="timeline" onclick="switchView('timeline')">Timeline</button>
+                    <button class="toggle-btn" data-view="week" onclick="switchView('week')">Week</button>
+                    <button class="toggle-btn" data-view="grid" onclick="switchView('grid')">Grid</button>
+                </div>
+            </div>
+            
+            <div class="timeline-filters">
+                <select id="yearFilter" onchange="filterTimeline()">
+                    <option value="all">All Years</option>
+                </select>
+            </div>
+
+            <div class="timeline" id="timeline"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
